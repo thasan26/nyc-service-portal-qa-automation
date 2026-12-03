@@ -1,0 +1,116 @@
+name: QA Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  BASE_URL: http://localhost:5000
+  QA_TEST_MODE: "1"
+
+jobs:
+  api-postman:
+    name: API regression (Postman / Newman)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start system under test
+        run: |
+          pip install -r app/requirements.txt
+          nohup python app/app.py > app.log 2>&1 &
+          timeout 30 bash -c 'until curl -sf $BASE_URL/health; do sleep 1; done'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Newman
+        run: npm install -g newman newman-reporter-htmlextra
+      - name: Run regression collection
+        run: |
+          newman run postman/NYC-Service-Portal.postman_collection.json \
+            -e postman/local.postman_environment.json \
+            --reporters cli,junit,htmlextra,json \
+            --reporter-junit-export reports/newman/regression.xml \
+            --reporter-htmlextra-export reports/newman/regression.html \
+            --reporter-json-export reports/newman/regression.json
+      - name: Run data-driven validation collection
+        run: |
+          curl -s -X POST $BASE_URL/api/test/reset
+          newman run postman/Validation-DataDriven.postman_collection.json \
+            -e postman/local.postman_environment.json \
+            -d src/test/resources/testdata/invalid_requests.csv \
+            --reporters cli,junit,htmlextra,json \
+            --reporter-junit-export reports/newman/validation.xml \
+            --reporter-htmlextra-export reports/newman/validation.html \
+            --reporter-json-export reports/newman/validation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newman-reports
+          path: reports/newman/
+
+  java-suite:
+    name: Java suite (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: api
+            filter: -Dgroups=api
+          - group: ui
+            filter: -Dgroups=ui -DexcludedGroups=a11y
+          - group: a11y
+            filter: -Dgroups=a11y
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start system under test
+        run: |
+          pip install -r app/requirements.txt
+          nohup python app/app.py > app.log 2>&1 &
+          timeout 30 bash -c 'until curl -sf $BASE_URL/health; do sleep 1; done'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      # ubuntu-latest ships Google Chrome; Selenium Manager fetches the matching driver.
+      - name: Run ${{ matrix.group }} tests
+        run: mvn -B test ${{ matrix.filter }} -DbaseUrl=$BASE_URL
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: surefire-${{ matrix.group }}
+          path: |
+            target/surefire-reports/
+            target/failure-artifacts/
+            app.log
+
+  report:
+    name: Traceability and execution report
+    needs: [api-postman, java-suite]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build execution summary
+        run: |
+          python tools/build_report.py --results artifacts --out reports/execution_summary.md
+          cat reports/execution_summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: execution-summary
+          path: reports/execution_summary.md

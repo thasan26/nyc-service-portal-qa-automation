@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Request not found - NYC Service Request Portal{% endblock %}
+{% block content %}
+<h1>Request not found</h1>
+<p>We could not find service request {{ req_id }}.</p>
+<p><a href="{{ url_for('form_page') }}">Report an issue</a></p>
+{% endblock %}

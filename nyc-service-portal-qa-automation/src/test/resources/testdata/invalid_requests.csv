@@ -1,0 +1,12 @@
+case_id,complaint_type,borough,description,zip_code,contact_email,expected_field
+IR-01-missing-type,,Brooklyn,Broken street light on corner,11201,,complaint_type
+IR-02-unknown-type,Alien Sighting,Brooklyn,Broken street light on corner,11201,,complaint_type
+IR-03-missing-borough,Pothole,,Pothole on the right lane here,11201,,borough
+IR-04-non-nyc-borough,Pothole,Jersey City,Pothole on the right lane here,11201,,borough
+IR-05-desc-too-short,Pothole,Queens,Too short,11432,,description
+IR-06-desc-blank,Pothole,Queens,"   ",11432,,description
+IR-07-zip-non-nyc,Pothole,Queens,Pothole on the right lane here,90210,,zip_code
+IR-08-zip-4-digits,Pothole,Queens,Pothole on the right lane here,1143,,zip_code
+IR-09-zip-letters,Pothole,Queens,Pothole on the right lane here,11A32,,zip_code
+IR-10-bad-email,Pothole,Queens,Pothole on the right lane here,11432,not-an-email,contact_email
+IR-11-email-no-tld,Pothole,Queens,Pothole on the right lane here,11432,user@domain,contact_email

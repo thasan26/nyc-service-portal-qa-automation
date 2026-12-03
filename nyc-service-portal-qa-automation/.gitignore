@@ -1,0 +1,9 @@
+target/
+__pycache__/
+*.pyc
+.venv/
+.idea/
+*.iml
+.vscode/
+reports/newman/
+.DS_Store

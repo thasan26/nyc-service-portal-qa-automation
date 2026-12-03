@@ -1,0 +1,59 @@
+{
+  "info": {
+    "_postman_id": "29b65f8e-e46a-5f97-bf46-56ec125df763",
+    "name": "NYC Service Request Portal - Data-Driven Validation",
+    "description": "Run with the iteration data file src/test/resources/testdata/invalid_requests.csv (one invalid field per row).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Invalid request is rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const caseId = pm.iterationData.get('case_id');",
+              "const field = pm.iterationData.get('expected_field');",
+              "pm.test(`TC-API-010 ${caseId} returns 400`, () => pm.response.to.have.status(400));",
+              "pm.test(`TC-API-010 ${caseId} flags only ${field}`, () => {",
+              "  const fields = pm.response.json().fields;",
+              "  pm.expect(Object.keys(fields)).to.eql([field]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/requests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "requests"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"complaint_type\": \"{{complaint_type}}\",\n  \"borough\": \"{{borough}}\",\n  \"description\": \"{{description}}\",\n  \"zip_code\": \"{{zip_code}}\",\n  \"contact_email\": \"{{contact_email}}\"\n}"
+        }
+      }
+    }
+  ]
+}

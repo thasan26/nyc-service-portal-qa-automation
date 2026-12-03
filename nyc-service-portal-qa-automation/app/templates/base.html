@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NYC Service Request Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <p class="brand">NYC Service Request Portal</p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="{{ url_for('form_page') }}">Report an issue</a></li>
+        <li><a href="{{ url_for('requests_page') }}">View requests</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer><p>Demo system under test for a QA automation portfolio project. Not an official City service.</p></footer>
+</body>
+</html>

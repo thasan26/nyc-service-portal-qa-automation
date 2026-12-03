@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}View requests - NYC Service Request Portal{% endblock %}
+{% block content %}
+<h1>Service requests</h1>
+<form method="get" action="{{ url_for('requests_page') }}" class="filter">
+  <label for="borough-filter">Filter by borough</label>
+  <select id="borough-filter" name="borough">
+    <option value="">All boroughs</option>
+    {% for b in boroughs %}
+    <option value="{{ b }}" {% if selected == b %}selected{% endif %}>{{ b }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" id="filter-btn">Apply filter</button>
+</form>
+<p id="result-count" aria-live="polite">{{ rows|length }} request{{ '' if rows|length == 1 else 's' }} found</p>
+<table id="requests-table">
+  <caption class="visually-hidden">Service requests{% if selected %} in {{ selected }}{% endif %}</caption>
+  <thead>
+    <tr><th scope="col">ID</th><th scope="col">Complaint type</th><th scope="col">Borough</th>
+        <th scope="col">ZIP</th><th scope="col">Status</th></tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr data-id="{{ r.id }}"><td>{{ r.id }}</td><td>{{ r.complaint_type }}</td><td class="col-borough">{{ r.borough }}</td>
+        <td>{{ r.zip_code }}</td><td class="col-status">{{ r.status }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

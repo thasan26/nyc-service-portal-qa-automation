@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "ServiceRequestList",
+  "type": "object",
+  "required": ["count", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "count": { "type": "integer", "minimum": 0 },
+    "results": { "type": "array", "items": { "type": "object", "required": ["id", "borough", "status"] } }
+  }
+}

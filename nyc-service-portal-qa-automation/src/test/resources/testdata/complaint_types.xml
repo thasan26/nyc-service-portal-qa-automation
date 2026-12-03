@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Published reference data the API must match (source of truth for REQ-06). -->
+<referenceData version="2026.12">
+  <boroughs>
+    <borough code="BX">Bronx</borough>
+    <borough code="BK">Brooklyn</borough>
+    <borough code="MN">Manhattan</borough>
+    <borough code="QN">Queens</borough>
+    <borough code="SI">Staten Island</borough>
+  </boroughs>
+  <complaintTypes>
+    <complaintType agency="DEP">Noise - Residential</complaintType>
+    <complaintType agency="DOT">Street Light Condition</complaintType>
+    <complaintType agency="DOT">Pothole</complaintType>
+    <complaintType agency="HPD">Heat/Hot Water</complaintType>
+    <complaintType agency="NYPD">Illegal Parking</complaintType>
+    <complaintType agency="DSNY">Missed Collection</complaintType>
+    <complaintType agency="DEP">Water Leak</complaintType>
+  </complaintTypes>
+</referenceData>

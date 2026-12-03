@@ -1,0 +1,76 @@
+# Azure DevOps equivalent of .github/workflows/qa-pipeline.yml.
+# PublishTestResults sends JUnit XML into the Azure DevOps "Tests" tab, where each
+# result can be linked to work items and Test Plans for end-to-end traceability.
+
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  BASE_URL: http://localhost:5000
+  QA_TEST_MODE: "1"
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+
+  - script: |
+      pip install -r app/requirements.txt
+      nohup python app/app.py > app.log 2>&1 &
+      timeout 30 bash -c 'until curl -sf $(BASE_URL)/health; do sleep 1; done'
+    displayName: Start system under test
+
+  - task: NodeTool@0
+    inputs:
+      versionSpec: "20.x"
+
+  - script: |
+      npm install -g newman
+      newman run postman/NYC-Service-Portal.postman_collection.json \
+        -e postman/local.postman_environment.json \
+        --reporters cli,junit --reporter-junit-export reports/newman/regression.xml
+      curl -s -X POST $(BASE_URL)/api/test/reset
+      newman run postman/Validation-DataDriven.postman_collection.json \
+        -e postman/local.postman_environment.json \
+        -d src/test/resources/testdata/invalid_requests.csv \
+        --reporters cli,junit --reporter-junit-export reports/newman/validation.xml
+    displayName: API regression (Newman)
+
+  - task: JavaToolInstaller@0
+    inputs:
+      versionSpec: "17"
+      jdkArchitectureOption: x64
+      jdkSourceOption: PreInstalled
+
+  - task: Maven@4
+    displayName: Java suite (API, UI, accessibility)
+    inputs:
+      mavenPomFile: pom.xml
+      goals: test
+      options: -B -DbaseUrl=$(BASE_URL)
+      publishJUnitResults: false
+
+  - task: PublishTestResults@2
+    condition: always()
+    displayName: Publish all test results
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: |
+        target/surefire-reports/TEST-*.xml
+        reports/newman/*.xml
+      mergeTestResults: true
+      testRunTitle: NYC Service Portal QA
+
+  - script: python tools/build_report.py --results . --out reports/execution_summary.md
+    condition: always()
+    displayName: Build traceability and execution summary
+
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      PathtoPublish: reports
+      ArtifactName: qa-reports

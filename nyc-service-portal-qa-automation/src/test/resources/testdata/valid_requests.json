@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "VR-01",
+    "complaint_type": "Pothole",
+    "borough": "Brooklyn",
+    "description": "Deep pothole on Atlantic Ave near the bus stop.",
+    "zip_code": "11217",
+    "contact_email": "tester@example.com"
+  },
+  {
+    "case_id": "VR-02",
+    "complaint_type": "Heat/Hot Water",
+    "borough": "Bronx",
+    "description": "No heat in apartment 4B since Monday.",
+    "zip_code": "10458",
+    "contact_email": null
+  },
+  {
+    "case_id": "VR-03",
+    "complaint_type": "Street Light Condition",
+    "borough": "Staten Island",
+    "description": "Light flickering all night on Victory Blvd.",
+    "zip_code": "10314",
+    "contact_email": ""
+  },
+  {
+    "case_id": "VR-04-BOUNDARY-MIN-DESC",
+    "complaint_type": "Water Leak",
+    "borough": "Queens",
+    "description": "Leak 10 ch",
+    "zip_code": "11432",
+    "contact_email": null
+  }
+]

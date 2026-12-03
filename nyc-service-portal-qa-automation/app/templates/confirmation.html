@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Request submitted - NYC Service Request Portal{% endblock %}
+{% block content %}
+<div class="panel" role="status">
+  <h1>Request submitted</h1>
+  <p>Your service request number is <strong id="request-id">{{ rec.id }}</strong></p>
+</div>
+<dl class="summary">
+  <dt>Complaint type</dt><dd id="summary-complaint_type">{{ rec.complaint_type }}</dd>
+  <dt>Borough</dt><dd id="summary-borough">{{ rec.borough }}</dd>
+  <dt>ZIP code</dt><dd id="summary-zip_code">{{ rec.zip_code }}</dd>
+  <dt>Status</dt><dd id="summary-status">{{ rec.status }}</dd>
+</dl>
+<p><a href="{{ url_for('form_page') }}">Report another issue</a></p>
+{% endblock %}

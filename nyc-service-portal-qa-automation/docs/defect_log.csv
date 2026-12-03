@@ -1,0 +1,5 @@
+defect_id,title,severity,priority,status,component,requirement,found_by,found_in,linked_test
+DEF-001,ZIP validation accepts ZIP codes outside New York City (e.g. 10901 Suffern; 11901 Riverhead),Major,P2,Open,API validation,REQ-02,Exploratory testing (boundary analysis on ZIP rule),v1.0.0,KnownDefectsTest.nonNycZipRejected
+DEF-002,ZIP code is not cross-checked against the selected borough (Bronx ZIP 10451 accepted for Staten Island),Major,P3,Open - needs product decision,API validation,REQ-02,Exploratory testing,v1.0.0,KnownDefectsTest.zipBoroughMismatchRejected
+DEF-003,Requests page silently ignores an unknown borough filter and shows all rows while the API returns 400,Minor,P3,Open,Web UI,REQ-09,Exploratory testing (UI/API consistency),v1.0.0,KnownDefectsTest.unknownBoroughFilterIsReported
+DEF-004,PATCH /status with a non-JSON body returns 400 "Unknown status" instead of 415 like POST,Minor,P4,Open,API error handling,REQ-12,Exploratory testing (negative content types),v1.0.0,KnownDefectsTest.nonJsonPatchReturns415
