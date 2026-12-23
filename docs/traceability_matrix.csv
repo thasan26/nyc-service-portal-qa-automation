@@ -1,6 +1,6 @@
 req_id,requirement,priority,risk,test_ids,test_types,automated
 REQ-01,A resident can submit a valid service request through the API; it is stored with status Open and a Location header,High,High,TC-API-001;TC-API-002;TC-API-003;TC-API-004,API (Java + Postman),Yes
-REQ-02,Every field is validated (required fields; known complaint type; one of 5 boroughs; description 10-500 chars; NYC ZIP; optional valid email) with a field-level message,High,High,TC-API-010;TC-API-011;TC-API-012;TC-API-013;DEF-001;DEF-002,API data-driven (CSV) + boundary,Yes
+REQ-02,Every field is validated (required fields; known complaint type; one of 5 boroughs; description 10-500 chars; NYC ZIP that matches the borough; optional valid email) with a field-level message,High,High,TC-API-010;TC-API-011;TC-API-012;TC-API-013;DEF-001;DEF-002,API data-driven (CSV) + boundary,Yes
 REQ-03,A request can be retrieved by ID; unknown IDs return 404,High,Medium,TC-API-021;TC-API-022,API,Yes
 REQ-04,Requests can be listed and filtered by borough and status; unknown filter values are rejected,Medium,Medium,TC-API-023;TC-API-024;TC-API-025;TC-API-026;TC-API-027,API,Yes
 REQ-05,Status follows Open -> In Progress -> Closed (or Open -> Closed); Closed is terminal; invalid moves return 409 without changing data,High,High,TC-API-030;TC-API-031;TC-API-032;TC-API-033;TC-API-034;DEF-004,API state-transition,Yes

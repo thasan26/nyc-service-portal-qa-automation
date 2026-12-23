@@ -30,7 +30,7 @@ See the [Traceability Matrix](TRACEABILITY_MATRIX.md) for the full requirement-t
 | Smoke (fast pre-deploy gate) | tests tagged `smoke` | `mvn test -Dgroups=smoke` |
 | Postman regression | `postman/NYC-Service-Portal.postman_collection.json` | `newman run ...` |
 | Postman data-driven | `postman/Validation-DataDriven.postman_collection.json` | `newman run ... -d invalid_requests.csv` |
-| Open-defect regressions | `api/KnownDefectsTest` | see [Defect Log](DEFECT_LOG.md) |
+| Defect regressions | `api/DefectRegressionTest` | `mvn test -Dtest=DefectRegressionTest` |
 
 ## 4. Test case summary
 

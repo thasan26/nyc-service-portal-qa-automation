@@ -132,7 +132,7 @@ def build(results_dir: Path) -> str:
     for d in defects:
         c = by_id.get(d["defect_id"], Counter())
         test_state = ("skipped (known open)" if c["skipped"] else
-                      "passing (ready to close)" if c["passed"] else
+                      ("passing (ready to close)" if d["status"].startswith("Open") else "passing") if c["passed"] else
                       "failing" if c["failed"] else "not run")
         out.append(f"| {d['defect_id']} | {d['severity']} | {d['status']} | {d['requirement']} | {test_state} |")
     out.append("")

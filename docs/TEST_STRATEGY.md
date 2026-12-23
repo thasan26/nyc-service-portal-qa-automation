@@ -55,7 +55,7 @@ The suite follows the test pyramid: most checks run at the API layer, where they
 
 ## 6. Defect management
 
-Defects are logged in [DEFECT_LOG.md](DEFECT_LOG.md) with severity, priority, the affected requirement and steps to reproduce. Every open defect gets a regression test in `KnownDefectsTest` that asserts the **expected** behaviour. The test stays `@Disabled` until the fix ships, then it is enabled and moved into the regular suite, so the defect cannot quietly return.
+Defects are logged in [DEFECT_LOG.md](DEFECT_LOG.md) with severity, priority, the affected requirement and steps to reproduce. Every defect gets a regression test in `DefectRegressionTest` that asserts the **expected** behaviour. While a defect is open its test is `@Disabled`; once the fix ships the test is enabled, so the defect cannot quietly return.
 
 | Severity | Meaning |
 |---|---|
@@ -81,4 +81,4 @@ Defects are logged in [DEFECT_LOG.md](DEFECT_LOG.md) with severity, priority, th
 | Automated accessibility scans catch only part of WCAG | Keyboard tests plus manual screen-reader checklist each release |
 | UI tests are slower and more fragile | Kept to key journeys; explicit waits only; Page Objects isolate locator changes |
 | Shared test environment data changes between runs | Reset endpoint and fixed seed data |
-| Requirements ambiguity (e.g. ZIP/borough rule) | Raised as defects tagged "needs product decision" (DEF-002) |
+| Requirements ambiguity (e.g. ZIP/borough rule) | Raised as defects and settled in the requirement before the fix (DEF-002) |

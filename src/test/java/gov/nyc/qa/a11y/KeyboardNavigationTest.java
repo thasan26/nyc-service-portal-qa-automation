@@ -63,7 +63,7 @@ class KeyboardNavigationTest extends BaseUiTest {
         assertEquals("complaint_type", focusedKey());
         keys.sendKeys(Keys.ARROW_DOWN).perform();                      // first complaint type
         keys.sendKeys(Keys.TAB, Keys.SPACE).perform();                 // focus + select first borough
-        keys.sendKeys(Keys.TAB, "11201").perform();                    // ZIP
+        keys.sendKeys(Keys.TAB, "10451").perform();                    // Bronx ZIP
         keys.sendKeys(Keys.TAB, "Loud music after midnight on weekdays.").perform();
         keys.sendKeys(Keys.TAB, Keys.TAB, Keys.ENTER).perform();       // skip email, press submit
 

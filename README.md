@@ -12,11 +12,11 @@ An end-to-end QA framework for a 311-style public service portal. It covers **fu
 | Metric | Result |
 |---|---|
 | Requirements traced | **14** (REQ-01 to REQ-14) |
-| Automated test cases (Java) | **39 test IDs → 73 executions** (parameterized) |
+| Automated test cases (Java) | **39 test IDs → 73 executions** (parameterized), plus 4 defect regression tests (6 executions) |
 | Postman / Newman assertions | **41 passed, 0 failed** |
 | WCAG 2.1 AA violations (axe-core) | **0** across 6 pages and states |
 | Keyboard-only journeys | Skip link, tab order, and full form submission |
-| Defects found by exploratory testing | **4** (2 Major, 2 Minor), each with repro steps and a regression test |
+| Defects found by exploratory testing | **4** (2 Major, 2 Minor), all fixed, each with repro steps and a regression test |
 | CI/CD | GitHub Actions (parallel API / UI / a11y jobs) + Azure DevOps |
 
 ## See it
@@ -104,14 +104,14 @@ flowchart LR
 | DEF-003 | List page silently ignores an unknown borough filter | Minor |
 | DEF-004 | Non-JSON PATCH returns misleading 400 instead of 415 | Minor |
 
-Each has steps to reproduce, expected versus actual results, and a root cause in [docs/DEFECT_LOG.md](docs/DEFECT_LOG.md). Each also has a regression test in `KnownDefectsTest` that asserts the correct behavior. The test stays disabled until the fix ships, so the bug can't quietly come back.
+Each has steps to reproduce, expected versus actual results, and a root cause in [docs/DEFECT_LOG.md](docs/DEFECT_LOG.md). All four are fixed in v1.0.1, and `DefectRegressionTest` checks each one on every run so it can't quietly come back.
 
 ## Project structure
 
 ```
 app/                         System under test (Flask API + accessible web form, seeded data)
 src/test/java/gov/nyc/qa/
-  api/                       REST Assured tests + KnownDefectsTest (open-defect regressions)
+  api/                       REST Assured tests + DefectRegressionTest (one test per logged defect)
   ui/                        Selenium tests
   ui/pages/                  Page Objects (ReportIssuePage, ConfirmationPage, RequestsPage)
   a11y/                      axe-core scans and keyboard navigation tests

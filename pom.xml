@@ -6,7 +6,7 @@
 
   <groupId>gov.nyc.qa</groupId>
   <artifactId>nyc-service-portal-qa-automation</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <name>NYC Service Request Portal - QA Test Automation</name>
 
   <properties>

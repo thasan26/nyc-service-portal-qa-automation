@@ -12,6 +12,9 @@
   </select>
   <button type="submit" id="filter-btn">Apply filter</button>
 </form>
+{% if filter_error %}
+<p id="filter-error" class="field-error" role="alert">{{ filter_error }}</p>
+{% endif %}
 <p id="result-count" aria-live="polite">{{ rows|length }} request{{ '' if rows|length == 1 else 's' }} found</p>
 <table id="requests-table">
   <caption class="visually-hidden">Service requests{% if selected %} in {{ selected }}{% endif %}</caption>

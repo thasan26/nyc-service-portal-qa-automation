@@ -19,6 +19,7 @@ from flask import Flask, jsonify, redirect, render_template, request, url_for
 
 BASE_DIR = Path(__file__).resolve().parent
 SEED_FILE = BASE_DIR / "data" / "seed_requests.json"
+ZIP_FILE = BASE_DIR / "data" / "nyc_zip_codes.json"
 
 BOROUGHS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"]
 COMPLAINT_TYPES = [
@@ -33,7 +34,9 @@ COMPLAINT_TYPES = [
 STATUSES = ["Open", "In Progress", "Closed"]
 ALLOWED_TRANSITIONS = {"Open": {"In Progress", "Closed"}, "In Progress": {"Closed"}, "Closed": set()}
 
-ZIP_RE = re.compile(r"^1[01]\d{3}$")  # NYC ZIPs fall in 100xx-104xx and 110xx-116xx
+# Published NYC ZIP list by borough. A ZIP on a borough line can belong to two boroughs.
+ZIPS_BY_BOROUGH = {b: set(z) for b, z in json.loads(ZIP_FILE.read_text(encoding="utf-8"))["boroughs"].items()}
+NYC_ZIPS = set().union(*ZIPS_BY_BOROUGH.values())
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 DESC_MIN, DESC_MAX = 10, 500
 
@@ -79,8 +82,10 @@ def validate(payload: dict) -> dict:
         errors["description"] = f"Description must be {DESC_MIN}-{DESC_MAX} characters."
     if not zip_code:
         errors["zip_code"] = "ZIP code is required."
-    elif not ZIP_RE.match(zip_code):
+    elif zip_code not in NYC_ZIPS:
         errors["zip_code"] = "ZIP code must be a valid 5-digit NYC ZIP."
+    elif borough in ZIPS_BY_BOROUGH and zip_code not in ZIPS_BY_BOROUGH[borough]:
+        errors["zip_code"] = f"ZIP code {zip_code} is not in {borough}."
     if email and not EMAIL_RE.match(email):
         errors["contact_email"] = "Email address is not valid."
     return errors
@@ -167,7 +172,11 @@ def patch_status(req_id: int):
     rec = _store.get(req_id)
     if rec is None:
         return jsonify(error="not_found", message=f"Request {req_id} does not exist."), 404
-    payload = request.get_json(silent=True) or {}
+    if not request.is_json:
+        return jsonify(error="unsupported_media_type", message="Body must be application/json."), 415
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(error="bad_request", message="Body must be a JSON object."), 400
     new_status = payload.get("status")
     if new_status not in STATUSES:
         return jsonify(error="validation_error", fields={"status": "Unknown status."}), 400
@@ -218,8 +227,10 @@ def confirmation(req_id: int):
 @app.get("/requests")
 def requests_page():
     borough = request.args.get("borough") or None
-    rows = query(borough if borough in BOROUGHS else None)
-    return render_template("requests.html", rows=rows, boroughs=BOROUGHS, selected=borough)
+    if borough and borough not in BOROUGHS:
+        return render_template("requests.html", rows=[], boroughs=BOROUGHS, selected=None,
+                               filter_error=f"{borough} is not a recognized borough."), 400
+    return render_template("requests.html", rows=query(borough), boroughs=BOROUGHS, selected=borough)
 
 
 load_seed()

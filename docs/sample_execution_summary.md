@@ -1,6 +1,6 @@
 # Test Execution Summary
 
-Generated 2026-12-03 02:23 UTC from `reports/newman`
+Generated 2026-12-23 from a local Postman/Newman run. The Java suites (UI, accessibility and the rest of the API tests) run in GitHub Actions.
 
 ## Overall
 
@@ -37,7 +37,7 @@ None.
 
 ## Defect Analytics
 
-4 logged, 4 open
+4 logged, 0 open
 
 | Severity | Count |
 |---|---:|
@@ -52,7 +52,7 @@ None.
 
 | Defect | Severity | Status | Requirement | Regression test result |
 |---|---|---|---|---|
-| DEF-001 | Major | Open | REQ-02 | not run |
-| DEF-002 | Major | Open - needs product decision | REQ-02 | not run |
-| DEF-003 | Minor | Open | REQ-09 | not run |
-| DEF-004 | Minor | Open | REQ-12 | not run |
+| DEF-001 | Major | Fixed in v1.0.1 | REQ-02 | not run |
+| DEF-002 | Major | Fixed in v1.0.1 | REQ-02 | not run |
+| DEF-003 | Minor | Fixed in v1.0.1 | REQ-09 | not run |
+| DEF-004 | Minor | Fixed in v1.0.1 | REQ-12 | not run |
